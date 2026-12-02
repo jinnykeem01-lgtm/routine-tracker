@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>바쁜 엄마의 현실 영어 루틴</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fdf6f0;
+    color: #3a2e2a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px 48px;
+  }
+  .app { width: 100%; max-width: 420px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  .sub { font-size: 14px; color: #8a7670; margin: 0 0 20px; }
+  .date { font-size: 13px; color: #b5736a; margin-bottom: 12px; }
+  .progress-wrap { background: #eadcd5; border-radius: 99px; height: 10px; overflow: hidden; margin-bottom: 6px; }
+  .progress-bar { height: 100%; width: 0%; background: #e0897d; transition: width 0.3s; }
+  .progress-text { font-size: 13px; color: #8a7670; margin-bottom: 20px; }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(90, 60, 50, 0.06);
+  }
+  .slot-title { font-size: 16px; font-weight: 700; margin: 0 0 2px; }
+  .slot-time { font-size: 13px; color: #b5736a; margin: 0 0 12px; }
+  .task {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-top: 1px solid #f3e8e2;
+    cursor: pointer;
+  }
+  .task:first-of-type { border-top: none; }
+  .task input { margin-top: 3px; width: 20px; height: 20px; accent-color: #e0897d; flex-shrink: 0; }
+  .task-main { font-size: 15px; line-height: 1.4; }
+  .task-min { font-size: 12px; color: #8a7670; margin-top: 3px; line-height: 1.4; }
+  .task.done .task-main { text-decoration: line-through; color: #b8a8a2; }
+  .quote {
+    background: #fff;
+    border-left: 4px solid #e0897d;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .weekly { font-size: 13px; color: #8a7670; line-height: 1.5; }
+  .reset {
+    display: block;
+    margin: 20px auto 0;
+    background: none;
+    border: 1px solid #d8c4bc;
+    color: #8a7670;
+    padding: 8px 14px;
+    border-radius: 99px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .done-msg { text-align: center; font-size: 15px; color: #b5736a; margin-top: 12px; min-height: 22px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>바쁜 엄마의 현실 영어 루틴</h1>
+  <p class="sub">시간이 없으면 최소 버전만 해도 루틴은 유지돼요.</p>
+  <div class="date" id="today"></div>
+
+  <div class="progress-wrap"><div class="progress-bar" id="bar"></div></div>
+  <div class="progress-text" id="progressText"></div>
+
+  <div class="card">
+    <p class="slot-title">출근 차 안</p>
+    <p class="slot-time">10분 (바쁘면 2분)</p>
+    <label class="task" data-key="car">
+      <input type="checkbox" data-key="car">
+      <div>
+        <div class="task-main">영어 듣고 따라 말하기 (쉐도잉)</div>
+        <div class="task-min">바쁜 날: 문장 1개 소리 내어 따라 말하기</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="card">
+    <p class="slot-title">아이 미디어 시간</p>
+    <p class="slot-time">15분 (바쁘면 3분)</p>
+    <label class="task" data-key="grammar">
+      <input type="checkbox" data-key="grammar">
+      <div>
+        <div class="task-main">문법책 한 가지 포인트 공부</div>
+        <div class="task-min">바쁜 날: 오늘 문법 한 줄만 읽기</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="card">
+    <p class="slot-title">저녁 설거지 후</p>
+    <p class="slot-time">5분</p>
+    <label class="task" data-key="diary">
+      <input type="checkbox" data-key="diary">
+      <div>
+        <div class="task-main">영어일기 쓰기</div>
+        <div class="task-min">바쁜 날: 한 줄이라도 쓰기</div>
+      </div>
+    </label>
+    <label class="task" data-key="expr">
+      <input type="checkbox" data-key="expr">
+      <div>
+        <div class="task-main">틀린 표현 하나 메모하기</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="card">
+    <p class="slot-title">주 1회 (일요일)</p>
+    <p class="slot-time">20분</p>
+    <label class="task" data-key="weekly">
+      <input type="checkbox" data-key="weekly">
+      <div>
+        <div class="task-main">한 주 복습</div>
+        <div class="task-min">바쁜 날: 틀린 문장 3개 다시 쓰기</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="quote">
+    매일 조금씩 쌓이면 복리처럼 늘어나요.<br>
+    오늘 한 칸이라도 체크하면 이미 루틴을 지킨 거예요.
+  </div>
+
+  <p class="weekly">체크 상태는 이 기기의 브라우저에 저장돼요. 날짜가 바뀌면 자동으로 새로 시작해요.</p>
+  <button class="reset" id="reset">오늘 체크 초기화</button>
+  <div class="done-msg" id="doneMsg"></div>
+</div>
+
+<script>
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const storageKey = 'routine-' + todayKey;
+  const boxes = Array.from(document.querySelectorAll('input[type="checkbox"]'));
+
+  const state = JSON.parse(localStorage.getItem(storageKey) || '{}');
+
+  document.getElementById('today').textContent =
+    new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' });
+
+  function render() {
+    let done = 0;
+    boxes.forEach(box => {
+      const key = box.dataset.key;
+      box.checked = !!state[key];
+      box.closest('.task').classList.toggle('done', box.checked);
+      if (box.checked) done++;
+    });
+    const pct = Math.round((done / boxes.length) * 100);
+    document.getElementById('bar').style.width = pct + '%';
+    document.getElementById('progressText').textContent = `오늘 ${done} / ${boxes.length} 완료 (${pct}%)`;
+    document.getElementById('doneMsg').textContent = done === boxes.length ? '오늘 루틴 완료! 수고했어요.' : '';
+  }
+
+  boxes.forEach(box => {
+    box.addEventListener('change', () => {
+      state[box.dataset.key] = box.checked;
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      render();
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click', () => {
+    Object.keys(state).forEach(k => delete state[k]);
+    localStorage.removeItem(storageKey);
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
